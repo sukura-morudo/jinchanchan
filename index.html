@@ -196,6 +196,7 @@ function rankNote(what){
 
 /* ---------- state ---------- */
 var view="home", sub={tier:"comps",cat:"hero",stats:"grades"};
+var homeTab="announce";
 var detailComp=null, hexShown=60, catQuery="", hexQuery="", hexLevel="all", eqQuery="", trQuery="", sortKey={k:"pos",dir:-1};
 var eqLabCat="all", eqLabQuery="", hexLabQuery="", hexLabRarity="all", statQuery="";
 
@@ -272,11 +273,18 @@ function annSegment(a){
 }
 function vHome(){
   var s=D.snap, el="";
+  el+='<div class="subnav" role="tablist" aria-label="首页板块">'+[["announce","公告"],["hotfix","热补"],["hot","热门阵容"],["board","榜单"],["season","赛季资料"]].map(function(t){return '<button data-htab="'+t[0]+'" class="'+(homeTab===t[0]?"on":"")+'" aria-selected="'+(homeTab===t[0]?"true":"false")+'">'+t[1]+'</button>'}).join("")+'</div>';
+  if(homeTab==="announce"){
   if(D.announcements&&D.announcements.length){
     el+='<div class="card"><h2>官方公告</h2>'+D.announcements.map(annSegment).join("")+'</div>';
   }
+  if(!(D.announcements&&D.announcements.length)) el+='<div class="card"><h2>官方公告</h2><p class="small mut" style="margin:4px 0">暂无公告。</p></div>';
+  }
+  if(homeTab==="hotfix"){
   el+='<div class="card"><h2>热补动态</h2><p class="mut" style="margin:4px 0">'+esc(s.hotfixSummary)+'</p>';
   el+=changeRows(s.changes)+'</div>';
+  }
+  if(homeTab==="hot"){
   if(rankKey!=="emerald"){
     el+=rankNote("热门阵容");
   } else {
@@ -289,6 +297,8 @@ function vHome(){
       return '<div class="list-row" data-intel="'+i+'" style="cursor:pointer"><div style="flex:1"><b>'+esc(it.title)+'</b><div class="small mut">'+esc(it.timeLabel||"")+(it.source?' · 来源 '+esc(it.source):'')+'</div></div><div class="fit">'+(it.related||[]).slice(0,4).map(function(r){return relIcon(r,26)}).join("")+'</div></div>';
     }).join("")+'</div>';
   }
+  }
+  if(homeTab==="board"){
   el+='<div class="grid g2">';
   if(rankKey!=="emerald"){
     el+='<div class="card" style="margin:0"><h2>阵容 Top5</h2><p class="small mut" style="margin:4px 0">「'+rankLabel(rankKey)+'」段位的阵容数据尚未同步，切换回「翡翠及以上」可查看。</p></div>';
@@ -302,10 +312,13 @@ function vHome(){
   el+='<div class="card"><h2>神器适配（节选）</h2>'+D.homeMod.artifactFits.map(function(a){
     return '<div class="list-row">'+spr("equip",a.name,38)+'<div style="flex:1"><b>'+esc(a.name)+'</b><div class="fit small">'+a.fits.map(function(f){return heroSpr(f.champion,26)+' <span class="grade" style="color:var(--t'+f.grade+')"> '+f.grade+'</span> '+esc(f.champion)}).join(" · ")+'</div></div></div>';
   }).join("")+'</div>';
+  }
+  if(homeTab==="season"){
   el+='<div class="card"><h2>赛季资料</h2><div class="grid g4">'+
     [["hero","英雄图鉴",D.catalog.heroes.length,heroSpr("娑娜",34)],["trait","羁绊图鉴",D.catalog.traits.length,traitGlyph("K/DA",34)],["equip","装备图鉴",D.catalog.equips.length,spr("equip","蓝霸符",34)],["hex","强化符文",D.catalog.hexes.length,spr("hex",(D.catalog.hexes[0]||{}).name,34)]].map(function(x){
       return '<button data-cat="'+x[0]+'" style="padding:14px 10px;text-align:left"><span style="display:flex;align-items:center;gap:8px">'+x[3]+'<b style="font-size:16px">'+x[1]+'</b></span><span class="mut small">共 '+x[2]+' 条</span></button>';
     }).join("")+'</div></div>';
+  }
   return el;
 }
 function openIntel(i){
@@ -756,7 +769,7 @@ function render(){
     var hr=v.querySelectorAll("[data-hexrar]"); for(var c=0;c<hr.length;c++) hr[c].onclick=function(){hexLabRarity=this.getAttribute("data-hexrar");render()};
     var lh=v.querySelectorAll("[data-labhex]"); for(var d=0;d<lh.length;d++) lh[d].onclick=function(){openLabHex(this.getAttribute("data-labhex"))};
   }
-  if(view==="home"){ var cs=v.querySelectorAll("[data-cat]"); for(var i=0;i<cs.length;i++) cs[i].onclick=function(){view="cat";sub.cat=this.getAttribute("data-cat");render();window.scrollTo(0,0)};
+  if(view==="home"){ var ht=v.querySelectorAll("[data-htab]"); for(var h0=0;h0<ht.length;h0++) ht[h0].onclick=function(){homeTab=this.getAttribute("data-htab");render();window.scrollTo(0,0)}; var cs=v.querySelectorAll("[data-cat]"); for(var i=0;i<cs.length;i++) cs[i].onclick=function(){view="cat";sub.cat=this.getAttribute("data-cat");render();window.scrollTo(0,0)};
     var is2=v.querySelectorAll("[data-intel]"); for(var i2=0;i2<is2.length;i2++) is2[i2].onclick=function(){openIntel(+this.getAttribute("data-intel"))}; }
   if(view==="comps"){
     if(detailComp){
