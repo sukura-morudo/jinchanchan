@@ -820,7 +820,7 @@ document.getElementById("rankBtn").onclick=function(){
   var bs=p.querySelectorAll("[data-rank]");
   for(var i=0;i<bs.length;i++) bs[i].onclick=function(){ rankKey=this.getAttribute("data-rank"); p.classList.add("hidden"); render(); };
 };
-document.getElementById("srcFooter").innerHTML="数据来源：datatft.com 铲铲大数据（S19 棱彩音乐盛典 · 版本 19.1）· 数据截至 "+D.snap.snapshotDate+" · 更新时间 "+D.snap.fetchedAt+"<br>"+D.snap.sources.map(function(s){return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.title)+'</a>'}).join(" · ");
+document.getElementById("srcFooter").innerHTML="数据来源：datatft.com 铲铲大数据（S19 棱彩音乐盛典 · 版本 19.1）· 数据截至 "+D.snap.snapshotDate+" · 更新时间 "+D.snap.fetchedAt;
 render();
 </script>
 </body>
