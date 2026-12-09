@@ -426,7 +426,7 @@ function openLabHex(name){
   openSheet(el);
 }
 function vTier(){
-  var el=subnav([["comps","阵容榜单"],["eqlab","装备评级"],["hexlab","强化评级"],["items","完美装备"],["hot","热门阵容"],["odds","概率表"]],sub.tier);
+  var el=subnav([["comps","阵容榜单"],["eqlab","装备评级"],["hexlab","强化评级"],["hot","热门阵容"],["odds","概率表"]],sub.tier);
   if(sub.tier==="comps"){
     if(rankKey!=="emerald"){ el+=rankNote("阵容榜单"); return el; }
     var tiers=["S","A","B","C","D"];
@@ -441,21 +441,6 @@ function vTier(){
     el+=vEqLab();
   } else if(sub.tier==="hexlab"){
     el+=vHexLab();
-  } else if(sub.tier==="items"){
-    var cats=[["ornn","奥恩神器"],["radiant","光明装备"],["emblem","转职纹章"]];
-    var tiers2=["S","A","B","C","D"];
-    el+=cats.map(function(cat){
-      var all=D.tiers.items.filter(function(c){return c.category===cat[0]});
-      if(!all.length) return "";
-      return '<div class="card"><h2>完美装备 · '+cat[1]+'</h2><p class="small mut" style="margin:4px 0">共 '+all.length+' 件</p>'+tiers2.map(function(t){
-        var list=all.filter(function(c){return c.tier===t});
-        if(!list.length) return "";
-        return '<div class="list-row"><span style="flex:none">'+tierBadge(t)+'</span><div class="fit" style="flex:1">'+list.map(function(it){
-          var has=!!(SP.equip&&SP.equip.pos[it.name]||SP.equip&&SP.equip.pos[EQALIAS[it.name]]);
-          return '<span class="chip">'+(has?spr("equip",it.name,22):"")+' '+esc(it.name)+'</span>';
-        }).join("")+'</div></div>';
-      }).join("")+'</div>';
-    }).join("");
   } else if(sub.tier==="odds") {
     var o=D.shopOdds;
     el+='<div class="card"><h2><img class="reroll-ic" src="assets/reroll.png" alt="">商店概率</h2><div class="statwrap"><table><tr><th>等级</th><th>1费</th><th>2费</th><th>3费</th><th>4费</th><th>5费</th></tr>'+
